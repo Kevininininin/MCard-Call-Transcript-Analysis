@@ -242,8 +242,14 @@ aside {
   padding: 5px 13px;
 }
 
-#close {
-  float: right;
+.panel-actions {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 8px;
+  background: #fffdf6;
 }
 
 .transcript-heading {
