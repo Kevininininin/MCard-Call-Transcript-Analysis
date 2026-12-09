@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mcard · Thematic analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <strong>Mcard</strong>
+      <button id="choose">Open CSV</button>
+      <input hidden type="file" accept=".csv,text/csv" id="file">
+    </header>
+    <div id="layout">
+      <main>
+        <h1>Thematic analysis</h1>
+        <p id="status" role="status">Loading transcripts…</p>
+        <nav aria-label="Code groups"></nav>
+        <div id="groups"></div>
+      </main>
+      <aside hidden id="panel" aria-labelledby="theme">
+        <button id="close">Close ×</button>
+        <small id="code"></small>
+        <h3 id="theme" tabindex="-1"></h3>
+        <p id="count"></p>
+        <div id="sources"></div>
+      </aside>
+    </div>
+    <dialog aria-labelledby="csvtitle">
+      <button id="dismiss">Close CSV</button>
+      <h3 id="csvtitle">Source CSV</h3>
+      <div id="raw" tabindex="0" role="region" aria-label="CSV contents">
+        <table aria-labelledby="csvtitle">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
