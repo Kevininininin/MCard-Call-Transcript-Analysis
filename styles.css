@@ -25,8 +25,8 @@ strong,h1,h2,h3,blockquote {
   font-weight: 400;
 }
 
-strong {
-  font-size: 30px;
+header strong {
+  font-size: 24px;
 }
 
 button,summary {
@@ -38,7 +38,20 @@ button {
   font: inherit;
 }
 
-header button,dialog button {
+header button {
+  border: 1px solid #bbb6ac;
+  border-radius: 30px;
+  background: transparent;
+  color: #59544c;
+  font-size: .875rem;
+  padding: 8px 14px;
+}
+
+header button:hover {
+  background: #efebe0;
+}
+
+dialog button {
   border: 0;
   border-radius: 30px;
   background: #302d29;
@@ -47,10 +60,10 @@ header button,dialog button {
 }
 
 h1 {
-  font-size: clamp(48px,8vw,115px);
+  font-size: clamp(40px,6vw,84px);
   letter-spacing: -.065em;
   line-height: 1;
-  margin: 48px 0 18px;
+  margin: 32px 0 18px;
 }
 
 #status {

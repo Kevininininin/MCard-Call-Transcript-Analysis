@@ -208,9 +208,12 @@ $('#file').onchange=async e=>{
   catch(err){if(current===generation)$('#status').textContent=err.message;}
   e.target.value='';
 };
-if(location.protocol==='file:') $('#status').textContent='Open your coded transcripts CSV to explore the results.';
-else fetch('../Thematic Analysis/output/coded_transcripts_v2.csv',{cache:'no-store'}).then(r=>{
-  if(!r.ok)throw Error();return r.text();
-}).then(text=>{if(!generation)render(parseCSV(text),'coded_transcripts_v2.csv');}).catch(()=>{
-  if(!generation)$('#status').textContent='Open your coded transcripts CSV to explore the results.';
+const packagedCSV='coded_transcripts_v2.csv';
+fetch('./'+packagedCSV).then(response=>{
+  if(!response.ok)throw Error('Could not load the packaged CSV.');
+  return response.text();
+}).then(text=>{
+  if(!generation)render(parseCSV(text),packagedCSV);
+}).catch(()=>{
+  if(!generation)$('#status').textContent='Could not load the packaged CSV. Use Open another CSV to select a file.';
 });
